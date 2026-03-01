@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Ashtrix - Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-charcoal: #0b0b0b;
+            --text-primary: #ffffff;
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-charcoal);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Orbs */
+        .orb { position: absolute; border-radius: 50%; filter: blur(120px); z-index: -1; }
+        .orb-left { top: -10%; left: -10%; width: 60vw; height: 60vw; background: #ff4d94; opacity: 0.3; }
+        .orb-right { top: 50%; transform: translateY(-50%); right: -10%; width: 60vw; height: 60vw; background: #ff8c69; opacity: 0.4; }
+
+        /* Header */
+        header {
+            position: sticky; top: 0; left: 0; width: 100%; height: 70px; padding: 0 2rem;
+            display: flex; justify-content: space-between; align-items: center; z-index: 1000;
+            background: rgba(73, 42, 58, 0.8); backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .brand-logo {
+            font-family: 'Syncopate', sans-serif; font-size: 1.5rem; font-weight: 700;
+            text-decoration: none; letter-spacing: 0.2em; color: #ffffff; text-transform: uppercase;
+        }
+
+        /* Main Content */
+        .hero-container {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            flex-direction: column; padding: 40px 20px; position: relative; z-index: 1;
+        }
+
+        .glass-card {
+            background: rgba(20, 10, 20, 0.6);
+            backdrop-filter: blur(50px) saturate(180%);
+            padding: 3rem; border-radius: 42px;
+            max-width: 600px; width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+            color: #ffffff;
+        }
+
+        h1 { font-size: 2rem; font-weight: 900; margin-bottom: 2rem; text-align: center; }
+        h2 { font-size: 1.2rem; margin-bottom: 1rem; margin-top: 1.5rem; opacity: 0.9; }
+
+        .form-group { margin-bottom: 1rem; text-align: left; }
+        label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 600; opacity: 0.8; }
+        input {
+            width: 100%; padding: 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.1); color: #fff; font-family: inherit; outline: none;
+            transition: 0.3s;
+        }
+        input:focus { background: rgba(255,255,255,0.2); border-color: #fff; }
+
+        .payment-options { display: flex; gap: 10px; flex-direction: column; }
+        .payment-option {
+            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+            padding: 15px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px;
+            transition: 0.2s;
+        }
+        .payment-option:hover { background: rgba(255,255,255,0.1); }
+        .payment-option input { width: auto; margin: 0; }
+
+        .summary-row {
+            display: flex; justify-content: space-between; margin-top: 2rem;
+            padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 1.2rem; font-weight: 800;
+        }
+
+        .pay-btn {
+            display: block; width: 100%; background: #ffffff; color: #000000;
+            padding: 16px; border-radius: 50px; font-weight: 700; border: none;
+            text-transform: uppercase; letter-spacing: 0.5px;
+            cursor: pointer; transition: transform 0.2s ease; font-size: 1rem;
+        }
+        .pay-btn:hover { transform: scale(1.02); }
+
+        .pay-btn-wrapper { margin-top: 2rem; }
+        .sticky-btn-container { display: none; }
+
+        /* Nav Icons */
+        .corner-nav { display: flex; gap: 12px; }
+        .nav-icon {
+            width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.1);
+            display: flex; align-items: center; justify-content: center; color: #ffffff;
+            backdrop-filter: blur(5px); border: 0.5px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 100px;
+            }
+            .glass-card {
+                padding: 2rem 1.5rem;
+                margin-bottom: 2rem;
+            }
+            .pay-btn-wrapper {
+                display: none;
+            }
+            .sticky-btn-container {
+                display: block;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                padding: 1rem 1.5rem;
+                background: linear-gradient(to top, var(--bg-charcoal) 50%, transparent);
+                z-index: 1001;
+            }
+        }
+    </style>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+    <div class="orb orb-left"></div>
+    <div class="orb orb-right"></div>
+
+    <header>
+        <a href="index.html" class="brand-logo">Ashtrix</a>
+        <div class="corner-nav">
+            <a href="index.html" class="nav-icon" aria-label="Home">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+            </a>
+            <a href="cart.html" class="nav-icon" aria-label="Cart">
+                <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            </a>
+        </div>
+    </header>
+
+    <main class="hero-container">
+        <div class="glass-card">
+            <h1>Checkout</h1>
+            <form id="checkoutForm">
+                <h2>Shipping Details</h2>
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="+91 9876543210">
+                </div>
+                <div class="form-group">
+                    <label>Address</label>
+                    <input type="text" id="address" required placeholder="Street Address">
+                </div>
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="city" required placeholder="City">
+                </div>
+                <div class="form-group">
+                    <label>Zip Code</label>
+                    <input type="text" id="zip" required placeholder="123456">
+                </div>
+
+                <h2>Payment Method</h2>
+                <div class="payment-options">
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="UPI" checked>
+                        <span>UPI (GPay, PhonePe, Paytm)</span>
+                    </label>
+                </div>
+
+                <div class="summary-row">
+                    <span>Total to Pay</span>
+                    <span id="pay-total">₹0</span>
+                </div>
+
+                <div class="pay-btn-wrapper">
+                    <button type="submit" class="pay-btn">Proceed to Pay</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div class="sticky-btn-container">
+        <button type="submit" form="checkoutForm" class="pay-btn">Proceed to Pay</button>
+    </div>
+
+    <script>
+        // Load Cart Total
+        const cart = JSON.parse(sessionStorage.getItem('ashtrix_cart')) || [];
+        let subtotal = 0;
+        
+        if (cart.length === 0) {
+            alert('Your cart is empty!');
+            window.location.href = 'index.html';
+        }
+
+        cart.forEach(item => {
+            subtotal += item.price * item.quantity;
+        });
+
+        const shipping = 50;
+        const total = subtotal + shipping;
+        document.getElementById('pay-total').innerText = '₹' + total;
+
+        // Handle Payment
+        document.getElementById('checkoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = "customer@example.com"; // Example email
+
+            // Create Order Object for Admin
+            const newOrder = {
+                id: '#ORD-' + Math.floor(1000 + Math.random() * 9000),
+                customer: name,
+                items: cart.map(i => `${i.quantity}x ${i.name} (${i.size}${i.type ? ', ' + i.type : ''})`).join(', '),
+                total: '₹' + total,
+                status: 'Pending',
+                date: new Date().toLocaleDateString(),
+                details: { 
+                    phone, 
+                    address: document.getElementById('address').value, 
+                    city: document.getElementById('city').value, 
+                    zip: document.getElementById('zip').value, 
+                    paymentMethod: document.querySelector('input[name="payment"]:checked').value 
+                }
+            };
+
+            // This is a simulation of getting an order_id from your backend
+            // In a real app, you would make an API call here.
+            const simulatedOrderId = 'order_' + Date.now();
+
+            var options = {
+                "key": "rzp_test_YOUR_KEY_ID", // Enter the Key ID generated from the Dashboard. Using a placeholder.
+                "amount": total * 100, // Amount is in currency subunits.
+                "currency": "INR",
+                "name": "Ashtrix",
+                "description": "Test Transaction",
+                "order_id": simulatedOrderId, //This is a sample Order ID. Pass the `id` obtained in the response of Step 1
+                "handler": function (response){
+                    // On payment success, we complete the order
+                    completeOrder(newOrder, response.razorpay_payment_id);
+                },
+                "prefill": {
+                    "name": name,
+                    "email": email,
+                    "contact": phone
+                },
+                "theme": {
+                    "color": "#0b0b0b"
+                }
+            };
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+        });
+
+        function completeOrder(newOrder, paymentId) {
+             // Add payment ID to order details
+            newOrder.details.paymentId = paymentId;
+
+            // Save to LocalStorage (Simulating Backend)
+            let orders = JSON.parse(localStorage.getItem('ashtrix_orders')) || [];
+            orders.unshift(newOrder);
+            localStorage.setItem('ashtrix_orders', JSON.stringify(orders));
+
+            // Clear Cart
+            sessionStorage.removeItem('ashtrix_cart');
+
+            // Redirect to a confirmation page
+            window.location.href = `order-confirmation.html?orderId=${newOrder.id}`;
+        }
+    </script>
+</body>
+</html>
